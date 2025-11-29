@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { DatabaseStart } from "../database/db.ts";
 
 export class Char extends DatabaseStart {
@@ -58,7 +59,7 @@ export class Char extends DatabaseStart {
     );
 
     console.log(`Char "${this.name}" foi salvo no banco.`);
-    return result; 
+    return result;
   }
 
   attributes() {
@@ -77,6 +78,6 @@ export class Char extends DatabaseStart {
       console.log(`${key}: ${value}`);
     });
 
-    return attrs; 
+    return attrs;
   }
 }
