@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { DatabaseStart } from "../database/db.ts";
 
 export class Char extends DatabaseStart {
+  code: string;
   name: string;
   race: string;
   charClass: string;
@@ -26,6 +27,7 @@ export class Char extends DatabaseStart {
     stamina: number
   ) {
     super();
+    this.code = randomUUID();
     this.name = name;
     this.race = race;
     this.charClass = charClass;
@@ -41,11 +43,12 @@ export class Char extends DatabaseStart {
   save() {
     const sql = `
       INSERT INTO chars 
-      (name, race, charClass, strength, dexterity, intelligence, wisdom, charisma, agility, stamina)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      (code, name, race, charClass, strength, dexterity, intelligence, wisdom, charisma, agility, stamina)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     const result = this.db.prepare(sql).run(
+      this.code,
       this.name,
       this.race,
       this.charClass,
@@ -64,6 +67,7 @@ export class Char extends DatabaseStart {
 
   attributes() {
     const attrs = {
+      code: this.code,
       strength: this.strength,
       dexterity: this.dexterity,
       intelligence: this.intelligence,

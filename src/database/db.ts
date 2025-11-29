@@ -11,6 +11,7 @@ class DatabaseStart {
     const tableChar = `
     CREATE TABLE IF NOT EXISTS chars (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code TEXT UNIQUE NOT NULL,
       name TEXT NOT NULL,
       race TEXT NOT NULL,
       charClass TEXT NOT NULL,
