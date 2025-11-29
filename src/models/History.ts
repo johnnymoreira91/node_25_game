@@ -1,9 +1,26 @@
-export class History {
-  charCode: string;
+import { randomUUID } from "node:crypto";
+import HistoryDb from "../database/historyDb.ts";
 
-  constructor(charCode: string, data: Partial<History>) {
+type CreationHistory = {
+  history: string;
+};
+
+export class History extends HistoryDb {
+  charCode: string;
+  history: string;
+  code?: string
+
+  constructor(charCode: string, data: CreationHistory) {
+    super()
     this.charCode = charCode;
+    this.history = data.history;
+    this.code = randomUUID()
 
     Object.assign(this, data);
+  }
+
+  getHistory() {
+    console.log(this.history)
+    return this.history
   }
 }

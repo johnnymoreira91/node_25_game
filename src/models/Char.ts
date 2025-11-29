@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { DatabaseStart } from "../database/db.ts";
+import CharsDb from "../database/charsDb.ts";
 
-export class Char extends DatabaseStart {
+export class Char extends CharsDb {
   code: string;
   name: string;
   race: string;
