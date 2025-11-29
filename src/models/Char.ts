@@ -1,4 +1,6 @@
-export class Char {
+import { DatabaseStart } from "../database/db.ts";
+
+export class Char extends DatabaseStart {
   name: string;
   race: string;
   charClass: string;
@@ -22,6 +24,7 @@ export class Char {
     agility: number,
     stamina: number
   ) {
+    super();
     this.name = name;
     this.race = race;
     this.charClass = charClass;
@@ -34,14 +37,14 @@ export class Char {
     this.stamina = stamina;
   }
 
-  save(db: any) {
+  save() {
     const sql = `
       INSERT INTO chars 
       (name, race, charClass, strength, dexterity, intelligence, wisdom, charisma, agility, stamina)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
-    db.prepare(sql).run(
+    const result = this.db.prepare(sql).run(
       this.name,
       this.race,
       this.charClass,
@@ -55,16 +58,25 @@ export class Char {
     );
 
     console.log(`Char "${this.name}" foi salvo no banco.`);
+    return result; 
   }
 
-  attributs() {
+  attributes() {
+    const attrs = {
+      strength: this.strength,
+      dexterity: this.dexterity,
+      intelligence: this.intelligence,
+      wisdom: this.wisdom,
+      charisma: this.charisma,
+      agility: this.agility,
+      stamina: this.stamina,
+    };
+
     console.log("Atributos do personagem:");
-    console.log(`Força: ${this.strength}`);
-    console.log(`Destreza: ${this.dexterity}`);
-    console.log(`Inteligência: ${this.intelligence}`);
-    console.log(`Sabedoria: ${this.wisdom}`);
-    console.log(`Carisma: ${this.charisma}`);
-    console.log(`Agilidade: ${this.agility}`);
-    console.log(`Stamina: ${this.stamina}`);
+    Object.entries(attrs).forEach(([key, value]) => {
+      console.log(`${key}: ${value}`);
+    });
+
+    return attrs; 
   }
 }

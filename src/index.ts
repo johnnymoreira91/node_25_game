@@ -1,13 +1,10 @@
 // import { DatabaseSync } from 'node:sqlite'
 
 import { Mage } from "./models/Mage.ts";
-import { createTable, db } from './database/db.ts'
-
-createTable()
 
 const johnny = new Mage('Johnny')
-johnny.save(db)
-johnny.attributs()
+johnny.save()
+johnny.attributes()
 
 // const db = new DatabaseSync(':memory:')
 

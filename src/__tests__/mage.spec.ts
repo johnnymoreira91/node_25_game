@@ -1,0 +1,18 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict'
+import { Mage } from '../models/Mage.ts'
+
+describe('When Mage class is called', () => {
+  it('should create a new Mage', () => {
+    const mage = new Mage('Gandalf')
+    mage.save()
+    assert.equal(mage.name, 'Gandalf')
+    assert.ok(mage instanceof Mage)
+  })
+  it('should get attributs from mage', () => {
+    const mage = new Mage('Gandalf')
+    const att = mage.attributes()
+    assert.equal(att.agility, 4)
+    assert.ok(mage instanceof Mage)
+  })
+})

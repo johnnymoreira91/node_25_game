@@ -1,9 +1,14 @@
 import { DatabaseSync } from 'node:sqlite'
 
-const db = new DatabaseSync(':memory:')
+class DatabaseStart {
+  protected db: DatabaseSync
+  constructor() {
+    this.db = new DatabaseSync(':memory:')
+    this.createTable()
+  }
 
-async function createTable() {
-  const tableChar = `
+  private createTable() {
+    const tableChar = `
     CREATE TABLE IF NOT EXISTS chars (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
@@ -22,10 +27,10 @@ async function createTable() {
     );
   `;
 
-  db.exec(tableChar);
+    this.db.exec(tableChar);
+  }
 }
 
 export {
-  db,
-  createTable
+  DatabaseStart
 }
