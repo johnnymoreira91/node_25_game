@@ -2,6 +2,9 @@
 
 import { Mage } from "./models/Mage.ts";
 
+const johnny = new Mage('Johnny')
+johnny.save(johnny)
+
 // const db = new DatabaseSync(':memory:')
 
 // db.exec(`create table if not exists records(
